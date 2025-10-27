@@ -399,9 +399,189 @@ function extractClientInfo(documents) {
   return clientData;
 }
 
+// Extract transaction information from documents
+function extractTransactionInfo(documents) {
+  const transactions = [];
+
+  // Regex patterns for transaction data
+  const patterns = {
+    // Dollar amounts: $XXX.XX, $X,XXX.XX, $XX,XXX.XX
+    amount: /\$\s*(\d{1,3}(?:,\d{3})*(?:\.\d{2})?)/g,
+    // Date patterns: MM/DD/YYYY, MM-DD-YYYY, Month DD, YYYY, etc.
+    date: /\b(?:0?[1-9]|1[0-2])[\/\-](?:0?[1-9]|[12]\d|3[01])[\/\-]\d{4}\b|\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+\d{4}\b/gi,
+    // Invoice/receipt indicators
+    invoice: /(?:Invoice|Bill|Receipt|Statement|Payment)\s*(?:#|No\.|Number)?:?\s*([A-Z0-9-]+)/gi,
+    // Payment terms
+    paymentTerms: /(?:Net\s*\d+|Due\s*(?:Date|On|By)?:?\s*([^\n]+)|Payment\s*Due:?\s*([^\n]+))/gi,
+    // Transaction type indicators
+    paid: /\b(?:paid|payment|received|credited)\b/gi,
+    due: /\b(?:due|owed|balance|outstanding|unpaid)\b/gi,
+    invoice_keyword: /\b(?:invoice|bill)\b/gi,
+    receipt_keyword: /\b(?:receipt|payment)\b/gi
+  };
+
+  for (const doc of documents) {
+    if (!doc.content || typeof doc.content !== 'string') continue;
+
+    const text = doc.content;
+    const fileName = doc.file.toLowerCase();
+
+    // Extract all dollar amounts
+    const amounts = [];
+    let amountMatch;
+    const amountRegex = new RegExp(patterns.amount);
+    while ((amountMatch = amountRegex.exec(text)) !== null) {
+      const amount = parseFloat(amountMatch[1].replace(/,/g, ''));
+      if (amount > 0) {
+        amounts.push(amount);
+      }
+    }
+
+    // Extract dates
+    const dates = [];
+    let dateMatch;
+    const dateRegex = new RegExp(patterns.date);
+    while ((dateMatch = dateRegex.exec(text)) !== null) {
+      dates.push(dateMatch[0]);
+    }
+
+    // Extract invoice/receipt numbers
+    const invoiceNumbers = [];
+    let invoiceMatch;
+    const invoiceRegex = new RegExp(patterns.invoice);
+    while ((invoiceMatch = invoiceRegex.exec(text)) !== null) {
+      if (invoiceMatch[1]) {
+        invoiceNumbers.push(invoiceMatch[1]);
+      }
+    }
+
+    // Smarter categorization based on document type
+    let transactionType = 'other';
+    let status = 'pending';
+    let category = 'other';
+
+    const textLower = text.toLowerCase();
+    const fileNameLower = fileName.toLowerCase();
+
+    // Check for tax returns and tax documents - SKIP THESE
+    const isTaxReturn = fileNameLower.includes('tax return') ||
+                        fileNameLower.includes('1040') ||
+                        fileNameLower.includes('form 1040') ||
+                        textLower.includes('u.s. individual income tax return') ||
+                        textLower.includes('form 1040');
+
+    const isTaxDocument = fileNameLower.includes('w-2') ||
+                          fileNameLower.includes('w2') ||
+                          fileNameLower.includes('1099') ||
+                          fileNameLower.includes('tax');
+
+    // Skip tax returns and tax documents - they're not transactions
+    if (isTaxReturn || isTaxDocument) {
+      continue; // Skip this document entirely
+    }
+
+    // Check for loan agreements and contracts - these are legal documents, not transactions
+    const isLegalDoc = fileNameLower.includes('agreement') ||
+                       fileNameLower.includes('contract') ||
+                       textLower.includes('loan agreement') ||
+                       textLower.includes('personal guarantee');
+
+    if (isLegalDoc) {
+      continue; // Skip legal documents
+    }
+
+    // Now check for actual transactions
+    const hasPaidKeyword = (text.match(patterns.paid) || []).length > 0;
+    const hasDueKeyword = (text.match(patterns.due) || []).length > 0;
+    const hasInvoiceKeyword = (text.match(patterns.invoice_keyword) || []).length > 0 || fileNameLower.includes('invoice') || fileNameLower.includes('bill');
+    const hasReceiptKeyword = (text.match(patterns.receipt_keyword) || []).length > 0 || fileNameLower.includes('receipt');
+
+    // Check for bank statements
+    const isBankStatement = fileNameLower.includes('statement') ||
+                            fileNameLower.includes('estmt') ||
+                            textLower.includes('bank statement') ||
+                            textLower.includes('account statement');
+
+    if (isBankStatement) {
+      transactionType = 'payment';
+      status = 'paid';
+      category = 'payment';
+    } else if (hasReceiptKeyword || (hasPaidKeyword && !hasDueKeyword)) {
+      transactionType = 'payment';
+      status = 'paid';
+      category = 'payment';
+    } else if (hasInvoiceKeyword && hasDueKeyword) {
+      transactionType = 'invoice';
+      status = 'pending';
+      category = 'invoice';
+    } else if (hasInvoiceKeyword) {
+      // Invoice but not necessarily pending
+      transactionType = 'payment';
+      status = hasPaidKeyword ? 'paid' : 'pending';
+      category = 'payment';
+    } else {
+      // Generic payment
+      transactionType = 'payment';
+      status = 'paid';
+      category = 'payment';
+    }
+
+    // Create transaction for each significant amount found
+    if (amounts.length > 0) {
+      // Use the largest amount as the primary transaction amount
+      const maxAmount = Math.max(...amounts);
+
+      // Use first date found or extract from filename
+      let transactionDate = null;
+      if (dates.length > 0) {
+        transactionDate = dates[0];
+      } else {
+        // Try to extract date from filename (common patterns: YYYY-MM-DD, YYYYMMDD, etc.)
+        const fileNameDateMatch = fileName.match(/(\d{4})[_-]?(\d{2})[_-]?(\d{2})/);
+        if (fileNameDateMatch) {
+          transactionDate = `${fileNameDateMatch[2]}/${fileNameDateMatch[3]}/${fileNameDateMatch[1]}`;
+        }
+      }
+
+      transactions.push({
+        amount: maxAmount,
+        type: transactionType,
+        status: status,
+        date: transactionDate,
+        description: invoiceNumbers.length > 0 ? `${transactionType === 'invoice' ? 'Invoice' : 'Payment'} ${invoiceNumbers[0]}` : `${transactionType === 'invoice' ? 'Invoice' : 'Payment'} from ${doc.file}`,
+        linkedFiles: [{
+          name: doc.file,
+          path: doc.path,
+          type: doc.extension
+        }],
+        category: category,
+        notes: `Extracted from ${doc.file}`,
+        // Keep raw data for user review
+        rawData: {
+          allAmounts: amounts,
+          allDates: dates,
+          invoiceNumbers: invoiceNumbers,
+          fileName: doc.file
+        }
+      });
+    }
+  }
+
+  // Log extraction results
+  console.log('\n=== Transaction Extraction ===');
+  console.log(`Transactions found: ${transactions.length}`);
+  transactions.forEach((t, idx) => {
+    console.log(`  ${idx + 1}. ${t.type} - $${t.amount} (${t.status}) - ${t.description}`);
+  });
+  console.log('==============================\n');
+
+  return transactions;
+}
+
 module.exports = {
   scanFolder,
   processFile,
   extractClientInfo,
+  extractTransactionInfo,
   getAllFiles
 };

@@ -14,7 +14,8 @@ if (!fs.existsSync(DATA_FILE)) {
   const initialData = {
     users: [],
     onboardingProgress: {},
-    clients: []
+    clients: [],
+    transactions: []
   };
   fs.writeFileSync(DATA_FILE, JSON.stringify(initialData, null, 2));
 }
@@ -150,6 +151,53 @@ function deleteClient(clientId) {
   return writeData(data);
 }
 
+// Transaction management functions
+function getTransactions(clientId) {
+  const data = readData();
+  if (!data.transactions) data.transactions = [];
+  if (clientId) {
+    return data.transactions.filter(t => t.clientId === clientId);
+  }
+  return data.transactions;
+}
+
+function getTransactionById(transactionId) {
+  const data = readData();
+  if (!data.transactions) return null;
+  return data.transactions.find(t => t.id === transactionId);
+}
+
+function addTransaction(transaction) {
+  const data = readData();
+  if (!data.transactions) data.transactions = [];
+  data.transactions.push(transaction);
+  return writeData(data);
+}
+
+function updateTransaction(transactionId, updates) {
+  const data = readData();
+  if (!data.transactions) return false;
+
+  const transactionIndex = data.transactions.findIndex(t => t.id === transactionId);
+  if (transactionIndex === -1) return false;
+
+  data.transactions[transactionIndex] = {
+    ...data.transactions[transactionIndex],
+    ...updates,
+    updatedAt: new Date().toISOString()
+  };
+
+  return writeData(data);
+}
+
+function deleteTransaction(transactionId) {
+  const data = readData();
+  if (!data.transactions) return false;
+
+  data.transactions = data.transactions.filter(t => t.id !== transactionId);
+  return writeData(data);
+}
+
 module.exports = {
   readData,
   writeData,
@@ -166,5 +214,10 @@ module.exports = {
   getClientById,
   addClient,
   updateClient,
-  deleteClient
+  deleteClient,
+  getTransactions,
+  getTransactionById,
+  addTransaction,
+  updateTransaction,
+  deleteTransaction
 };

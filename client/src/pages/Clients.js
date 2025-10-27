@@ -47,8 +47,7 @@ function Clients() {
   };
 
   const handleViewClient = (client) => {
-    setSelectedClient(client);
-    setIsDetailOpen(true);
+    navigate(`/clients/${client.id}`);
   };
 
   const handleEditClient = (client) => {

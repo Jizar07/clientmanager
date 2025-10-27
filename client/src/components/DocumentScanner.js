@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaFolder, FaFileAlt, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa';
+import { FaFolder, FaFileAlt, FaCheckCircle, FaExclamationCircle, FaDollarSign, FaTrash } from 'react-icons/fa';
 import './DocumentScanner.css';
 
 function DocumentScanner({ isOpen, onClose, onClientCreated }) {
@@ -8,6 +8,7 @@ function DocumentScanner({ isOpen, onClose, onClientCreated }) {
   const [scanResults, setScanResults] = useState(null);
   const [error, setError] = useState('');
   const [editableData, setEditableData] = useState(null);
+  const [editableTransactions, setEditableTransactions] = useState([]);
   const [browsingFolder, setBrowsingFolder] = useState(false);
 
   const handleBrowseFolder = async () => {
@@ -67,6 +68,7 @@ function DocumentScanner({ isOpen, onClose, onClientCreated }) {
       if (data.success) {
         setScanResults(data);
         setEditableData(data.clientInfo);
+        setEditableTransactions(data.transactions || []);
       } else {
         setError(data.message || 'Failed to scan documents');
       }
@@ -89,7 +91,8 @@ function DocumentScanner({ isOpen, onClose, onClientCreated }) {
         },
         body: JSON.stringify({
           clientData: editableData,
-          folderPath
+          folderPath,
+          transactions: editableTransactions
         })
       });
 
@@ -111,6 +114,7 @@ function DocumentScanner({ isOpen, onClose, onClientCreated }) {
     setFolderPath('');
     setScanResults(null);
     setEditableData(null);
+    setEditableTransactions([]);
     setError('');
     onClose();
   };
@@ -120,6 +124,21 @@ function DocumentScanner({ isOpen, onClose, onClientCreated }) {
       ...prev,
       [field]: value
     }));
+  };
+
+  const handleTransactionChange = (index, field, value) => {
+    setEditableTransactions(prev => {
+      const updated = [...prev];
+      updated[index] = {
+        ...updated[index],
+        [field]: value
+      };
+      return updated;
+    });
+  };
+
+  const handleRemoveTransaction = (index) => {
+    setEditableTransactions(prev => prev.filter((_, i) => i !== index));
   };
 
   if (!isOpen) return null;
@@ -323,6 +342,93 @@ function DocumentScanner({ isOpen, onClose, onClientCreated }) {
                   </div>
                 )}
               </div>
+
+              {editableTransactions && editableTransactions.length > 0 && (
+                <div className="transactions-section">
+                  <h3><FaDollarSign /> Transactions Found ({editableTransactions.length})</h3>
+                  <p className="section-hint">Review and edit transactions before creating the client</p>
+
+                  <div className="transactions-list">
+                    {editableTransactions.map((txn, index) => (
+                      <div key={index} className="transaction-item">
+                        <div className="transaction-header">
+                          <span className={`transaction-badge ${txn.status}`}>
+                            {txn.type === 'invoice' ? 'Invoice' : 'Payment'}
+                          </span>
+                          <button
+                            className="btn-remove-transaction"
+                            onClick={() => handleRemoveTransaction(index)}
+                            title="Remove transaction"
+                          >
+                            <FaTrash />
+                          </button>
+                        </div>
+
+                        <div className="transaction-fields">
+                          <div className="form-group">
+                            <label>Amount</label>
+                            <input
+                              type="number"
+                              step="0.01"
+                              value={txn.amount}
+                              onChange={(e) => handleTransactionChange(index, 'amount', parseFloat(e.target.value))}
+                            />
+                          </div>
+
+                          <div className="form-group">
+                            <label>Status</label>
+                            <select
+                              value={txn.status}
+                              onChange={(e) => handleTransactionChange(index, 'status', e.target.value)}
+                            >
+                              <option value="paid">Paid</option>
+                              <option value="pending">Pending</option>
+                              <option value="overdue">Overdue</option>
+                            </select>
+                          </div>
+
+                          <div className="form-group full-width">
+                            <label>Description</label>
+                            <input
+                              type="text"
+                              value={txn.description}
+                              onChange={(e) => handleTransactionChange(index, 'description', e.target.value)}
+                            />
+                          </div>
+
+                          <div className="form-group">
+                            <label>Date</label>
+                            <input
+                              type="text"
+                              value={txn.date || ''}
+                              onChange={(e) => handleTransactionChange(index, 'date', e.target.value)}
+                              placeholder="MM/DD/YYYY"
+                            />
+                          </div>
+
+                          <div className="form-group">
+                            <label>Category</label>
+                            <select
+                              value={txn.category}
+                              onChange={(e) => handleTransactionChange(index, 'category', e.target.value)}
+                            >
+                              <option value="invoice">Invoice</option>
+                              <option value="payment">Payment</option>
+                              <option value="other">Other</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        {txn.linkedFiles && txn.linkedFiles.length > 0 && (
+                          <div className="transaction-files">
+                            <small>Linked to: {txn.linkedFiles[0].name}</small>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {error && (
                 <div className="error-banner">

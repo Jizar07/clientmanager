@@ -6,7 +6,10 @@
       "Bash(npx create-react-app:*)",
       "Bash(npm install:*)",
       "Bash(git add:*)",
-      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: Add PayPal payment integration and landing page\n\n- Integrated PayPal SDK for subscription payments\n- Created responsive landing page with hero, features, and pricing sections\n- Added PayPal Hosted Buttons for Basic ($4.99) and Professional ($49.99) plans\n- Implemented PayPalButton component for reusable payment buttons\n- Connected payments to Chase Business Bank Account via PayPal\n- Dynamic feature and pricing loading from JSON files\n- Added comprehensive documentation (README, PAYMENT_SETUP, devlog, changelog)\n- Set up React + Node.js + PostgreSQL tech stack\n- Configured project structure with client/server separation\n\nFeatures auto-update when adding to features.json\nPayment buttons auto-render when adding button IDs to pricing.json\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")"
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: Add PayPal payment integration and landing page\n\n- Integrated PayPal SDK for subscription payments\n- Created responsive landing page with hero, features, and pricing sections\n- Added PayPal Hosted Buttons for Basic ($4.99) and Professional ($49.99) plans\n- Implemented PayPalButton component for reusable payment buttons\n- Connected payments to Chase Business Bank Account via PayPal\n- Dynamic feature and pricing loading from JSON files\n- Added comprehensive documentation (README, PAYMENT_SETUP, devlog, changelog)\n- Set up React + Node.js + PostgreSQL tech stack\n- Configured project structure with client/server separation\n\nFeatures auto-update when adding to features.json\nPayment buttons auto-render when adding button IDs to pricing.json\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git commit:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)"
     ],
     "deny": [],
     "ask": []

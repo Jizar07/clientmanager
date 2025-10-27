@@ -7,12 +7,49 @@ require('dotenv').config();
 const storage = require('./data/storage');
 const documentScanner = require('./services/documentScanner');
 const folderDialog = require('./services/folderDialog');
+const fileOrganizer = require('./services/fileOrganizer');
+const { exec } = require('child_process');
+const fs = require('fs').promises;
+const fsSync = require('fs');
+const path = require('path');
+const multer = require('multer');
 
 const app = express();
 
+// Configure multer for file uploads
+const uploadDir = path.join(__dirname, 'uploads');
+if (!fsSync.existsSync(uploadDir)) {
+  fsSync.mkdirSync(uploadDir, { recursive: true });
+}
+
+const storage_multer = multer.diskStorage({
+  destination: function (req, file, cb) {
+    const clientId = req.body.clientId || 'unknown';
+    const clientDir = path.join(uploadDir, clientId);
+    if (!fsSync.existsSync(clientDir)) {
+      fsSync.mkdirSync(clientDir, { recursive: true });
+    }
+    cb(null, clientDir);
+  },
+  filename: function (req, file, cb) {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    const ext = path.extname(file.originalname);
+    const name = path.basename(file.originalname, ext);
+    cb(null, name + '-' + uniqueSuffix + ext);
+  }
+});
+
+const upload = multer({
+  storage: storage_multer,
+  limits: {
+    fileSize: 50 * 1024 * 1024 // 50MB limit
+  }
+});
+
 // Middleware
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
 // JWT Secret (in production, use environment variable)
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
@@ -538,11 +575,15 @@ app.post('/api/documents/scan', authenticateToken, async (req, res) => {
     // Extract client information from all documents
     const clientInfo = documentScanner.extractClientInfo(processedDocuments);
 
+    // Extract transaction information from documents
+    const transactions = documentScanner.extractTransactionInfo(processedDocuments);
+
     res.json({
       success: true,
       filesFound: files.length,
       filesProcessed: processedDocuments.filter(d => d.processed).length,
       clientInfo,
+      transactions,
       documents: processedDocuments.map(d => ({
         name: d.file,
         path: d.path,
@@ -563,7 +604,7 @@ app.post('/api/documents/scan', authenticateToken, async (req, res) => {
 app.post('/api/documents/create-client', authenticateToken, async (req, res) => {
   try {
     const userId = req.user.userId;
-    const { clientData, folderPath } = req.body;
+    const { clientData, folderPath, transactions } = req.body;
 
     if (!clientData.name || !clientData.email) {
       return res.status(400).json({ message: 'Name and email are required' });
@@ -592,14 +633,546 @@ app.post('/api/documents/create-client', authenticateToken, async (req, res) => 
 
     storage.addClient(client);
 
+    // Create transactions if provided
+    const createdTransactions = [];
+    if (transactions && transactions.length > 0) {
+      for (const txn of transactions) {
+        const transaction = {
+          id: Date.now().toString() + '-' + Math.random().toString(36).substr(2, 9),
+          clientId: client.id,
+          userId,
+          amount: txn.amount,
+          type: txn.type,
+          status: txn.status,
+          date: txn.date || new Date().toISOString(),
+          description: txn.description || '',
+          category: txn.category || 'other',
+          linkedFiles: txn.linkedFiles || [],
+          notes: txn.notes || '',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        storage.addTransaction(transaction);
+        createdTransactions.push(transaction);
+      }
+    }
+
     res.status(201).json({
       success: true,
       message: 'Client created from scanned documents',
-      client
+      client,
+      transactions: createdTransactions
     });
   } catch (error) {
     console.error('Create client from documents error:', error);
     res.status(500).json({ message: 'Failed to create client' });
+  }
+});
+
+// File Management Endpoints
+
+// Open local file in default application
+app.post('/api/files/open', authenticateToken, async (req, res) => {
+  try {
+    const { filePath } = req.body;
+
+    if (!filePath) {
+      return res.status(400).json({ message: 'File path is required' });
+    }
+
+    // Check if file exists
+    try {
+      await fs.access(filePath);
+    } catch (error) {
+      return res.status(404).json({
+        success: false,
+        message: 'File not found',
+        error: 'The file may have been moved or deleted'
+      });
+    }
+
+    // Open file with default application (Windows)
+    const command = `start "" "${filePath}"`;
+
+    exec(command, (error) => {
+      if (error) {
+        console.error('Error opening file:', error);
+        return res.status(500).json({
+          success: false,
+          message: 'Failed to open file',
+          error: error.message
+        });
+      }
+    });
+
+    // Don't wait for exec to complete, respond immediately
+    res.json({
+      success: true,
+      message: 'File opened successfully'
+    });
+
+  } catch (error) {
+    console.error('Open file error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to open file',
+      error: error.message
+    });
+  }
+});
+
+// Upload files to client folder
+app.post('/api/files/upload', authenticateToken, upload.array('files', 20), async (req, res) => {
+  try {
+    const userId = req.user.userId;
+    const { clientId } = req.body;
+
+    if (!clientId) {
+      return res.status(400).json({ message: 'Client ID is required' });
+    }
+
+    // Verify client belongs to user
+    const client = storage.getClientById(clientId);
+    if (!client || client.userId !== userId) {
+      return res.status(404).json({ message: 'Client not found' });
+    }
+
+    if (!req.files || req.files.length === 0) {
+      return res.status(400).json({ message: 'No files uploaded' });
+    }
+
+    // Determine the client's folder path from existing documents
+    let clientFolderPath = null;
+    if (client.documents && client.documents.length > 0) {
+      // Get the folder path from the first document
+      const firstDocPath = client.documents[0].path;
+      clientFolderPath = path.dirname(firstDocPath);
+    }
+
+    // If no existing documents, create a folder in Downloads with client name
+    if (!clientFolderPath) {
+      const downloadsPath = path.join(require('os').homedir(), 'Downloads');
+      clientFolderPath = path.join(downloadsPath, client.name);
+
+      // Create the folder if it doesn't exist
+      if (!fsSync.existsSync(clientFolderPath)) {
+        fsSync.mkdirSync(clientFolderPath, { recursive: true });
+      }
+    }
+
+    // Move uploaded files from temp location to client folder
+    const uploadedFiles = [];
+    for (const file of req.files) {
+      const targetPath = path.join(clientFolderPath, file.originalname);
+
+      // Move file from temp to target location
+      fsSync.renameSync(file.path, targetPath);
+
+      const ext = path.extname(file.originalname);
+      uploadedFiles.push({
+        name: file.originalname,
+        path: targetPath,
+        type: ext,
+        size: file.size,
+        dateModified: new Date().toISOString()
+      });
+    }
+
+    // Add files to client's document list
+    const updatedDocuments = [...(client.documents || []), ...uploadedFiles];
+
+    // Update client in storage
+    const updatedClient = {
+      ...client,
+      documents: updatedDocuments
+    };
+
+    storage.updateClient(clientId, updatedClient);
+
+    res.json({
+      success: true,
+      message: `${uploadedFiles.length} file(s) uploaded successfully`,
+      files: uploadedFiles
+    });
+
+  } catch (error) {
+    console.error('File upload error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to upload files',
+      error: error.message
+    });
+  }
+});
+
+// Analyze files for organization (preview changes)
+app.post('/api/files/analyze-organization', authenticateToken, async (req, res) => {
+  try {
+    const userId = req.user.userId;
+    const { clientId } = req.body;
+
+    if (!clientId) {
+      return res.status(400).json({ message: 'Client ID is required' });
+    }
+
+    // Verify client belongs to user
+    const client = storage.getClientById(clientId);
+    if (!client || client.userId !== userId) {
+      return res.status(404).json({ message: 'Client not found' });
+    }
+
+    if (!client.documents || client.documents.length === 0) {
+      return res.status(400).json({ message: 'No documents to organize' });
+    }
+
+    // Analyze files and propose organization structure
+    const analysis = await fileOrganizer.analyzeFiles(client.documents, client.name);
+
+    res.json({
+      success: true,
+      analysis
+    });
+
+  } catch (error) {
+    console.error('File analysis error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to analyze files',
+      error: error.message
+    });
+  }
+});
+
+// Execute file organization
+app.post('/api/files/organize', authenticateToken, async (req, res) => {
+  try {
+    const userId = req.user.userId;
+    const { clientId, proposedChanges } = req.body;
+
+    if (!clientId) {
+      return res.status(400).json({ message: 'Client ID is required' });
+    }
+
+    if (!proposedChanges || proposedChanges.length === 0) {
+      return res.status(400).json({ message: 'No changes to apply' });
+    }
+
+    // Verify client belongs to user
+    const client = storage.getClientById(clientId);
+    if (!client || client.userId !== userId) {
+      return res.status(404).json({ message: 'Client not found' });
+    }
+
+    // Determine client folder path
+    let clientFolderPath = null;
+    if (client.documents && client.documents.length > 0) {
+      const firstDocPath = client.documents[0].path;
+      clientFolderPath = path.dirname(firstDocPath);
+    }
+
+    if (!clientFolderPath) {
+      return res.status(400).json({ message: 'Cannot determine client folder path' });
+    }
+
+    // Execute the organization
+    const results = await fileOrganizer.executeOrganization(proposedChanges, clientFolderPath);
+
+    // Update client documents with new paths
+    // Start with existing documents and update only the ones that were moved
+    const updatedDocuments = client.documents.map(doc => {
+      // Find if this document was successfully moved
+      const successItem = results.success.find(s => s.originalPath === doc.path);
+
+      if (successItem) {
+        // Update with new path and metadata
+        return {
+          name: path.basename(successItem.newPath),
+          path: successItem.newPath,
+          type: path.extname(successItem.newPath),
+          size: doc.size || 0,
+          dateModified: new Date().toISOString(),
+          tags: [...(doc.tags || []), successItem.category],
+          notes: doc.notes || `Auto-organized: ${successItem.category} / ${successItem.year}`,
+          category: successItem.category,
+          year: successItem.year
+        };
+      }
+
+      // Keep unchanged documents as-is
+      return doc;
+    });
+
+    // Update client in storage
+    const updatedClient = {
+      ...client,
+      documents: updatedDocuments
+    };
+
+    storage.updateClient(clientId, updatedClient);
+
+    res.json({
+      success: true,
+      message: `Organized ${results.movedCount} files successfully`,
+      results: {
+        movedCount: results.movedCount,
+        errorCount: results.errorCount,
+        errors: results.errors
+      }
+    });
+
+  } catch (error) {
+    console.error('File organization error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to organize files',
+      error: error.message
+    });
+  }
+});
+
+// Transaction Management Endpoints
+
+// Get all transactions for a client
+app.get('/api/transactions', authenticateToken, (req, res) => {
+  try {
+    const { clientId } = req.query;
+
+    if (!clientId) {
+      return res.status(400).json({ message: 'Client ID is required' });
+    }
+
+    // Verify client belongs to user
+    const client = storage.getClientById(clientId);
+    if (!client || client.userId !== req.user.userId) {
+      return res.status(403).json({ message: 'Access denied' });
+    }
+
+    const transactions = storage.getTransactions(clientId);
+
+    res.json({
+      success: true,
+      transactions
+    });
+  } catch (error) {
+    console.error('Get transactions error:', error);
+    res.status(500).json({ message: 'Failed to retrieve transactions' });
+  }
+});
+
+// Create a new transaction
+app.post('/api/transactions', authenticateToken, (req, res) => {
+  try {
+    const userId = req.user.userId;
+    const { clientId, amount, type, status, date, description, category, linkedFiles, notes } = req.body;
+
+    // Validation
+    if (!clientId || !amount || !type) {
+      return res.status(400).json({ message: 'Client ID, amount, and type are required' });
+    }
+
+    // Verify client belongs to user
+    const client = storage.getClientById(clientId);
+    if (!client || client.userId !== userId) {
+      return res.status(403).json({ message: 'Access denied' });
+    }
+
+    const transaction = {
+      id: Date.now().toString() + '-' + Math.random().toString(36).substr(2, 9),
+      clientId,
+      userId,
+      amount: parseFloat(amount),
+      type,
+      status: status || 'pending',
+      date: date || new Date().toISOString(),
+      description: description || '',
+      category: category || 'other',
+      linkedFiles: linkedFiles || [],
+      notes: notes || '',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    storage.addTransaction(transaction);
+
+    res.status(201).json({
+      success: true,
+      message: 'Transaction created successfully',
+      transaction
+    });
+  } catch (error) {
+    console.error('Create transaction error:', error);
+    res.status(500).json({ message: 'Failed to create transaction' });
+  }
+});
+
+// Update a transaction
+app.put('/api/transactions/:id', authenticateToken, (req, res) => {
+  try {
+    const transactionId = req.params.id;
+    const transaction = storage.getTransactionById(transactionId);
+
+    if (!transaction) {
+      return res.status(404).json({ message: 'Transaction not found' });
+    }
+
+    // Verify transaction belongs to user's client
+    const client = storage.getClientById(transaction.clientId);
+    if (!client || client.userId !== req.user.userId) {
+      return res.status(403).json({ message: 'Access denied' });
+    }
+
+    const { amount, type, status, date, description, category, linkedFiles, notes } = req.body;
+
+    const updates = {
+      amount: amount !== undefined ? parseFloat(amount) : transaction.amount,
+      type: type || transaction.type,
+      status: status || transaction.status,
+      date: date || transaction.date,
+      description: description !== undefined ? description : transaction.description,
+      category: category || transaction.category,
+      linkedFiles: linkedFiles !== undefined ? linkedFiles : transaction.linkedFiles,
+      notes: notes !== undefined ? notes : transaction.notes
+    };
+
+    storage.updateTransaction(transactionId, updates);
+
+    const updatedTransaction = storage.getTransactionById(transactionId);
+
+    res.json({
+      success: true,
+      message: 'Transaction updated successfully',
+      transaction: updatedTransaction
+    });
+  } catch (error) {
+    console.error('Update transaction error:', error);
+    res.status(500).json({ message: 'Failed to update transaction' });
+  }
+});
+
+// Delete a transaction
+app.delete('/api/transactions/:id', authenticateToken, (req, res) => {
+  try {
+    const transactionId = req.params.id;
+    const transaction = storage.getTransactionById(transactionId);
+
+    if (!transaction) {
+      return res.status(404).json({ message: 'Transaction not found' });
+    }
+
+    // Verify transaction belongs to user's client
+    const client = storage.getClientById(transaction.clientId);
+    if (!client || client.userId !== req.user.userId) {
+      return res.status(403).json({ message: 'Access denied' });
+    }
+
+    storage.deleteTransaction(transactionId);
+
+    res.json({
+      success: true,
+      message: 'Transaction deleted successfully'
+    });
+  } catch (error) {
+    console.error('Delete transaction error:', error);
+    res.status(500).json({ message: 'Failed to delete transaction' });
+  }
+});
+
+// Rescan files and regenerate transactions for a client
+app.post('/api/transactions/rescan', authenticateToken, async (req, res) => {
+  try {
+    const userId = req.user.userId;
+    const { clientId } = req.body;
+
+    if (!clientId) {
+      return res.status(400).json({ success: false, message: 'Client ID is required' });
+    }
+
+    // Verify client belongs to user
+    const client = storage.getClientById(clientId);
+    if (!client || client.userId !== userId) {
+      return res.status(403).json({ success: false, message: 'Access denied' });
+    }
+
+    console.log(`\n=== Rescanning transactions for client: ${client.name} ===`);
+
+    // Delete all existing transactions for this client
+    const existingTransactions = storage.getTransactionsByClient(clientId);
+    console.log(`Deleting ${existingTransactions.length} existing transactions...`);
+    existingTransactions.forEach(txn => {
+      storage.deleteTransaction(txn.id);
+    });
+
+    // Re-extract transactions from documents
+    const documents = client.documents || [];
+    console.log(`Re-analyzing ${documents.length} documents...`);
+
+    if (documents.length === 0) {
+      return res.json({
+        success: true,
+        message: 'No documents to analyze',
+        transactionsCreated: 0
+      });
+    }
+
+    // Process each document to extract content
+    const processedDocuments = [];
+    for (const doc of documents) {
+      try {
+        // Re-process the file to get content
+        const processed = await documentScanner.processFile({
+          path: doc.path,
+          name: doc.name,
+          extension: doc.type
+        });
+        processedDocuments.push(processed);
+      } catch (error) {
+        console.error(`Error processing ${doc.name}:`, error.message);
+      }
+    }
+
+    console.log(`Successfully processed ${processedDocuments.length} documents`);
+
+    // Extract transactions from processed documents
+    const newTransactions = documentScanner.extractTransactionInfo(processedDocuments);
+
+    console.log(`Extracted ${newTransactions.length} transactions from documents`);
+
+    // Add each transaction to storage
+    newTransactions.forEach(txn => {
+      const transaction = {
+        id: Date.now().toString() + '-' + Math.random().toString(36).substr(2, 9),
+        clientId,
+        userId,
+        amount: txn.amount,
+        type: txn.type,
+        status: txn.status,
+        date: txn.date || new Date().toISOString(),
+        description: txn.description || '',
+        category: txn.category || 'other',
+        linkedFiles: txn.linkedFiles || [],
+        notes: txn.notes || '',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      storage.addTransaction(transaction);
+    });
+
+    console.log(`Successfully created ${newTransactions.length} new transactions`);
+
+    res.json({
+      success: true,
+      message: `Successfully rescanned and created ${newTransactions.length} transactions`,
+      transactionsCreated: newTransactions.length,
+      transactions: newTransactions
+    });
+
+  } catch (error) {
+    console.error('Rescan error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to rescan transactions',
+      error: error.message
+    });
   }
 });
 

@@ -6,6 +6,7 @@ import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
 import Welcome from './pages/Welcome';
 import Clients from './pages/Clients';
+import ClientPage from './pages/ClientPage';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="/welcome" element={<Welcome />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/clients" element={<Clients />} />
+          <Route path="/clients/:id" element={<ClientPage />} />
         </Routes>
       </div>
     </Router>

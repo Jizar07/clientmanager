@@ -1,0 +1,7 @@
+{
+  "watch": ["."],
+  "ext": "js,json,vbs,ps1",
+  "ignore": ["node_modules/", "data/users.json", "data/clients.json"],
+  "delay": "1000",
+  "verbose": true
+}

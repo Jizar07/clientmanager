@@ -1,4 +1,9 @@
 # Client Management System
+# ABSOLUTE RULES - NEVER FUCKING BREAK THESE
+
+## RULE #1: NEVER RUN TRY TO FUCKING KILL ANY PROCESSES, RUN, RESTART OR STOP THE SERVER.
+
+## NO EXCEPTIONS TO THIS RULE
 
 ## Project Overview
 A browser-based client management application with subscription model and advanced customization features.

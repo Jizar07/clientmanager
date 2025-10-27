@@ -1,22 +1,6 @@
 {
   "pricingPlans": [
     {
-      "id": "trial",
-      "name": "Free Trial",
-      "price": 0,
-      "duration": "7 days",
-      "description": "Try all features free for 7 days",
-      "features": [
-        "Full access to all features",
-        "No credit card required",
-        "Cancel anytime",
-        "Email support"
-      ],
-      "highlighted": false,
-      "cta": "Start Free Trial",
-      "paypalButtonId": null
-    },
-    {
       "id": "basic",
       "name": "Basic",
       "price": 4.99,

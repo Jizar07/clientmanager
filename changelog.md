@@ -13,17 +13,51 @@ N/A
 ### Changed
 N/A
 
-### Deprecated
-N/A
-
-### Removed
-N/A
-
 ### Fixed
 N/A
 
-### Security
-N/A
+---
+
+## [0.3.0] - 2025-10-27
+
+### Added
+- Smart document scanning system with frequency analysis
+- Native Windows folder browser using VBScript (no console popup)
+- Support for scanning PDF, Word, Excel, TXT, and ZIP files
+- Intelligent data extraction: name, email, phone, address, city, state, ZIP, SSN, company
+- Pattern filtering to exclude government/vendor emails and label text
+- Format validation for SSN (XXX-XX-XXXX), phone (+1 (xxx) xxx-xxxx), and ZIP codes
+- Frequency-based data selection (most common value wins)
+- Confidence scores for extracted fields
+- Console logging for extraction debugging
+- Nodemon configuration for auto-restart during development
+- VBScript folder browser that runs without PowerShell console window
+- Temp file communication for VBScript result capture
+- JWT-based authentication system
+- User signup and login endpoints
+- Client management CRUD operations (create, read, update, delete)
+- JSON file storage for users and clients
+- Protected API routes with authentication middleware
+- Admin account auto-creation
+- Multi-step onboarding flow for new users
+- Onboarding progress auto-save
+
+### Changed
+- Replaced PowerShell folder dialog with VBScript implementation
+- Updated documentScanner.js with complete frequency analysis rewrite
+- Enhanced pattern matching to filter out labels (Business Representative, etc.)
+- Improved SSN vs ZIP detection
+- Phone number formatting standardized to +1 (xxx) xxx-xxxx
+- Nodemon now watches entire server directory including .js, .json, .vbs, .ps1 files
+- Updated ecosystem.config.js to use nodemon directly
+
+### Fixed
+- pdf-parse "not a function" error (reinstalled and used default export)
+- Folder browser console window popup (switched from PowerShell to VBScript)
+- Wrong data extraction (name showing as "Business Representative", etc.)
+- Manual restart requirement (configured nodemon for auto-reload)
+- ZIP codes being confused with street numbers
+- SSN being confused with ZIP+4 codes
 
 ---
 

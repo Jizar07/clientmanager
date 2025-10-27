@@ -1,0 +1,1251 @@
+{
+  "users": [
+    {
+      "id": "admin-001",
+      "fullName": "Jizar (Admin)",
+      "email": "jizar07@gmail.com",
+      "password": "$2b$10$m4stxuJ0RZpwoHf9ydWVx..HF2ai2zvC7dAPEoZFfOLjb7uhmkAki",
+      "company": "ClientManager",
+      "role": "admin",
+      "isAdmin": true,
+      "subscription": "unlimited",
+      "createdAt": "2025-10-27T18:11:52.062Z",
+      "trialEndsAt": null,
+      "onboardingCompleted": false
+    }
+  ],
+  "onboardingProgress": {},
+  "clients": [
+    {
+      "id": "1761592765975",
+      "userId": "admin-001",
+      "name": "Madalena",
+      "email": "madeinbrazilservices@hotmail.com",
+      "phone": "",
+      "company": "KDEA ENTERPRISES INC",
+      "address": "12811 KENWOOD LANE",
+      "city": "Fort Myers",
+      "state": "FL",
+      "zip": "",
+      "notes": "DBA - Made In Brazil",
+      "status": "active",
+      "ssn": "299-67-4856",
+      "income": "",
+      "documentPath": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC",
+      "documents": [
+        {
+          "name": "2023-2024 LOAN AGREEMENT AND PERSONAL GUARANTEE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\AMERICA EXPRESS BUSINESS LINE OF CREDIT\\2023-2024 LOAN AGREEMENT AND PERSONAL GUARANTEE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2024-01-09 DUE FEBRUARY 03.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\AMERICA EXPRESS BUSINESS LINE OF CREDIT\\DELTA SKYMILES GOLD CARD\\2024-01-09 DUE FEBRUARY 03.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2023-12-29 DUE JANUARY 23.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\AMERICA EXPRESS BUSINESS LINE OF CREDIT\\PLATINUM CARD\\2023-12-29 DUE JANUARY 23.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "Business Line of Credit Monthly Statement 12-25-2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\AMERICA EXPRESS BUSINESS LINE OF CREDIT\\PLATINUM CARD\\Business Line of Credit Monthly Statement 12-25-2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "BANK OF AMERICA CLOSE ACCOUNY.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BANK OF AMERICA CLOSE ACCOUNY.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2021 KDEA.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\2021 KDEA.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-01-29.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-01-29.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-02-26.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-02-26.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-03-31.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-03-31.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-04-30.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-04-30.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-05-28.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-05-28.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-06-30.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-06-30.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-07-30.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-07-30.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-08-31.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-08-31.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-09-30.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-09-30.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-10-29.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-10-29.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-11-30.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-11-30.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2021-12-31.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2021\\BANK STATEMENTS\\eStmt_2021-12-31.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-01-31.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-01-31.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-02-28.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-02-28.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-03-31.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-03-31.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-04-29.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-04-29.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-05-31 (2).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-05-31 (2).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-06-30 (1).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-06-30 (1).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-07-29 (2).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-07-29 (2).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-08-31.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-08-31.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-09-30.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-09-30.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-10-31 (1).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-10-31 (1).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-11-30 (1).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-11-30 (1).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2022-12-30 (3).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\eStmt_2022-12-30 (3).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "P&L 2022 KDEA.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2022\\P&L 2022 KDEA.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CLOSING.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA5111\\CLOSING.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "DEC 2023-JAN 2024 CLOSING.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA5111\\DEC 2023-JAN 2024 CLOSING.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "APR 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\APR 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "AUG 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\AUG 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "DEC 2023-JAN 2024 CLOSING.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\DEC 2023-JAN 2024 CLOSING.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "DEC 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\DEC 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "DEP 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\DEP 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FER 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\FER 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "JAN 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\JAN 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "JULY 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\JULY 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "JUNE 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\JUNE 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "MAR 02.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\MAR 02.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "MAR 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\MAR 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "MAY 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\MAY 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "NOV 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\NOV 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "OCT 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2023\\BOA6511\\OCT 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "01.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2024\\01.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "02.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2024\\02.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "03.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2024\\03.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "04.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2024\\04.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "05.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2024\\05.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "06.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2024\\06.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "JAN 2024.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BOOKKEEPING\\2024 SARASOTA\\JAN 2024.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "BUSINESS ANNUAL REPORT.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BUSINESS ANNUAL REPORT.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2021-22 BUSINESS TAX NOTICE SARASOTA.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BUSINESS TAX NOTICE\\2021-22 BUSINESS TAX NOTICE SARASOTA.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2022-2023 BUSINESS TAX RECEIPT SARASOTA.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BUSINESS TAX NOTICE\\2022-2023 BUSINESS TAX RECEIPT SARASOTA.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "BYLAWS OF KDEA ENTERPRISES, INC .pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\BYLAWS OF KDEA ENTERPRISES, INC .pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CARTA PARA ITIN DE MUDACAO DE ENDERCO.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\CARTA PARA ITIN DE MUDACAO DE ENDERCO.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "Certificate - Remodel Pros FL.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\Certificate - Remodel Pros FL.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CERTIFICATE OF LIABILITY INSURANCE (NORTHERN CONTRACTING, INC.).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\CERTIFICATE OF LIABILITY INSURANCE (NORTHERN CONTRACTING, INC.).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "COMMERCIAL LEASE APPLICATIO.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\COMMERCIAL LEASE APPLICATIO.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "APPLICATION COMMERCIAL LEASE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\CONTRATOS\\APPLICATION COMMERCIAL LEASE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CREDIT APPLICATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\CONTRATOS\\CONSENTINO NORTH AMERICA\\CREDIT APPLICATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "NEW CUSTOMER APPLICATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\CONTRATOS\\STONE WAREHOUSE\\NEW CUSTOMER APPLICATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "UNIT 501 BASIC LEASE INFORMATION RIDER..pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\CONTRATOS\\UNIT 501 BASIC LEASE INFORMATION RIDER..pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "UNIT 501 BASIC LEASE INFORMATION RIDER.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\CONTRATOS\\UNIT 501 BASIC LEASE INFORMATION RIDER.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FILING SUCCESSFUL - Beneficial Ownership Information Report (BOIR) Status.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\FCEIN\\FILING SUCCESSFUL - Beneficial Ownership Information Report (BOIR) Status.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FLORIDA DEPARTMENT OF REVENUE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\FLORIDA DEPARTMENT OF REVENUE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM 13551 KDEA ENTERPRISES.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\FORM 13551 KDEA ENTERPRISES.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORMS - 843 & 1120S.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\FORMS - 843 & 1120S.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CERTIFICATE OF LIABILITY INSURANCE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\GENERAL LIABILITY INSURANCE\\GRANADA\\CERTIFICATE OF LIABILITY INSURANCE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "SIGNED GENERAL LIABILITY INSURANCE POLICY.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\GENERAL LIABILITY INSURANCE\\GRANADA\\SIGNED GENERAL LIABILITY INSURANCE POLICY.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "DECLARATIONS NEXT (02-18-2025 THRU 2026).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\GENERAL LIABILITY INSURANCE\\NEXT\\DECLARATIONS NEXT (02-18-2025 THRU 2026).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "20230810170234.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\GRANADA GENERAL LIABILITY INSURANCE\\20230810170234.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "Certificate - Remodel Pros FL.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\GRANADA GENERAL LIABILITY INSURANCE\\Certificate - Remodel Pros FL.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CERTIFICATE OF LIABILITY INSURANCE (NORTHERN CONTRACTING, INC.).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\GRANADA GENERAL LIABILITY INSURANCE\\CERTIFICATE OF LIABILITY INSURANCE (NORTHERN CONTRACTING, INC.).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CERTIFICATE OF LIABILITY INSURANCE (RICK'S).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\GRANADA GENERAL LIABILITY INSURANCE\\CERTIFICATE OF LIABILITY INSURANCE (RICK'S).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CERTIFICATE OF LIABILITY INSURANCE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\GRANADA GENERAL LIABILITY INSURANCE\\CERTIFICATE OF LIABILITY INSURANCE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "GRANADA INSURANCE COMPANY  01.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\GRANADA GENERAL LIABILITY INSURANCE\\GRANADA INSURANCE COMPANY  01.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "NEW BUSINESS APPLICATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\GRANADA GENERAL LIABILITY INSURANCE\\NEW BUSINESS APPLICATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "AUTHORIZATION FORM .pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\INFINITY COMMERCIAL AUTO INSURANCE\\AUTHORIZATION FORM .pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "ENDORSEMENT 2006 Ford F250.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\INFINITY COMMERCIAL AUTO INSURANCE\\ENDORSEMENT 2006 Ford F250.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "ENDORSESED 2018 NISSAN PATHFINDER AND 2011 MERCEDEZ.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\INFINITY COMMERCIAL AUTO INSURANCE\\ENDORSESED 2018 NISSAN PATHFINDER AND 2011 MERCEDEZ.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FAX REPLY WITH DOCUMENTS.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\INFINITY COMMERCIAL AUTO INSURANCE\\FAX REPLY WITH DOCUMENTS.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "ID Cards (1).pdf 09-25-2024.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\INFINITY COMMERCIAL AUTO INSURANCE\\ID Cards (1).pdf 09-25-2024.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "INFINITY COMMERCIAL AUTO.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\INFINITY COMMERCIAL AUTO INSURANCE\\INFINITY COMMERCIAL AUTO.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "PERSONAL INJURY PROTECTION (PIP) OPTIONS FLORIDA.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\INFINITY COMMERCIAL AUTO INSURANCE\\PERSONAL INJURY PROTECTION (PIP) OPTIONS FLORIDA.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "POLICY RENEWAL PRIOR INSURANCE DECLARATION PAGE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\INFINITY COMMERCIAL AUTO INSURANCE\\POLICY RENEWAL PRIOR INSURANCE DECLARATION PAGE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "PRIOR INSURANCE DECLARATION PAGE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\INFINITY COMMERCIAL AUTO INSURANCE\\PRIOR INSURANCE DECLARATION PAGE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "SIGNED APPLICATION .pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\INFINITY COMMERCIAL AUTO INSURANCE\\SIGNED APPLICATION .pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "IR APPLICATION AGENT AGREEMENT.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IR APPLICATION AGENT AGREEMENT.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "$4800 PENALTY FOR FAILURE TO FILE S-CORP RETURN ON TIME.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2018 TAX RETURN AND FORMS\\$4800 PENALTY FOR FAILURE TO FILE S-CORP RETURN ON TIME.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2ND ATTEMPT 2018 SIGNED FORM 1120S U.S. INCOME TAX RETURN FOR AN S CORPORATION (KDEA ENTERPRISES, INC.).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2018 TAX RETURN AND FORMS\\2ND ATTEMPT 2018 SIGNED FORM 1120S U.S. INCOME TAX RETURN FOR AN S CORPORATION (KDEA ENTERPRISES, INC.).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM 843.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2018 TAX RETURN AND FORMS\\FORM 843.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "INSTALLMENT AGREEMENT.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2018 TAX RETURN AND FORMS\\INSTALLMENT AGREEMENT.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEA ENTERPRISES INC 2018 Client Copy.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2018 TAX RETURN AND FORMS\\KDEA ENTERPRISES INC 2018 Client Copy.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEA ENTERPRISES INC 2018 Tax Return.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2018 TAX RETURN AND FORMS\\KDEA ENTERPRISES INC 2018 Tax Return.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "ROBSON PINHEIRO LOPES and MARIA M CALDASLOPES 2018 Client Copy.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2018 TAX RETURN AND FORMS\\ROBSON PINHEIRO LOPES and MARIA M CALDASLOPES 2018 Client Copy.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "ROBSON PINHEIRO LOPES and MARIA M CALDASLOPES 2018 Tax Return.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2018 TAX RETURN AND FORMS\\ROBSON PINHEIRO LOPES and MARIA M CALDASLOPES 2018 Tax Return.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "Contabilidade - KDEA 2019.xlsx",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\Contabilidade - KDEA 2019.xlsx",
+          "type": ".xlsx"
+        },
+        {
+          "name": "eStmt_2019-03-29.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\eStmt_2019-03-29.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2019-04-30.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\eStmt_2019-04-30.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2019-05-31.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\eStmt_2019-05-31.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2019-06-28.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\eStmt_2019-06-28.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2019-07-31.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\eStmt_2019-07-31.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2019-08-30.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\eStmt_2019-08-30.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2019-09-30.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\eStmt_2019-09-30.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2019-10-31.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\eStmt_2019-10-31.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2019-11-29.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\eStmt_2019-11-29.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "eStmt_2019-12-31.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\eStmt_2019-12-31.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM 8879-S AND NOTES.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2019 TAX RETURN AND FORMS\\FORM 8879-S AND NOTES.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "01 JAN 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\01 JAN 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "02 FEB 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\02 FEB 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "03 MAR 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\03 MAR 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "04 APR 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\04 APR 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "05 MAY 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\05 MAY 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "06 JUN 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\06 JUN 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "07 JUL 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\07 JUL 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "08 AUG 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\08 AUG 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "09 SEP 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\09 SEP 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "10 OCT 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\10 OCT 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "11 NOV 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\11 NOV 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "12 DEC 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\12 DEC 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "EMPLOYEE AND SUBCONTRACTOR 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\EMPLOYEE AND SUBCONTRACTOR 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM 1096 NEC 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\FORM 1096 NEC 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM 1099 AUTOMATIC DATA PROCESSING INC .pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\FORM 1099 AUTOMATIC DATA PROCESSING INC .pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM 1099 NEC 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\FORM 1099 NEC 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM-CON_01-Customers Account_00_KDEA Enterprises.xlsx",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\FORM-CON_01-Customers Account_00_KDEA Enterprises.xlsx",
+          "type": ".xlsx"
+        },
+        {
+          "name": "KDEA ENTERPRISES INC 2020 Federal Form 7004.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\KDEA ENTERPRISES INC 2020 Federal Form 7004.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "PROFIT AND LOSS 2020 - KDEA ENTERPRISE.xlsx",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\PROFIT AND LOSS 2020 - KDEA ENTERPRISE.xlsx",
+          "type": ".xlsx"
+        },
+        {
+          "name": "PROFIT AND LOSS 2020 - KDEA ENTERPRISES INC.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\PROFIT AND LOSS 2020 - KDEA ENTERPRISES INC.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "W-2 WAGE AND TAX 2020.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\BOOKKEEPING\\W-2 WAGE AND TAX 2020.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "EMPLOYEES AND SUBCONTRACTORS.xlsx",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\EMPLOYEES AND SUBCONTRACTORS.xlsx",
+          "type": ".xlsx"
+        },
+        {
+          "name": "ESSE AQUI.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\ESSE AQUI.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "MADE+IN+BRAZIL+SERVICES_Transaction+List+by++Vendor.xlsx",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2020 TAX RETURN AND FORMS\\MADE+IN+BRAZIL+SERVICES_Transaction+List+by++Vendor.xlsx",
+          "type": ".xlsx"
+        },
+        {
+          "name": "1099-1096.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2021 TAX RETURN AND FORMS\\1099-1096.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM 1120-S U.S. INCOME TAX RETURN FOR  AN S-CORPORATION 2021.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2021 TAX RETURN AND FORMS\\FORM 1120-S U.S. INCOME TAX RETURN FOR  AN S-CORPORATION 2021.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEA ENTERPRISES INC 2021 Client Copy.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2021 TAX RETURN AND FORMS\\KDEA ENTERPRISES INC 2021 Client Copy.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "LETTER IRS FORM 941.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2021 TAX RETURN AND FORMS\\LETTER IRS FORM 941.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "PDFviewer_IQ_api_get_file.cfm.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2021 TAX RETURN AND FORMS\\PDFviewer_IQ_api_get_file.cfm.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "SIGNED FORM 8879-S 2021.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2021 TAX RETURN AND FORMS\\SIGNED FORM 8879-S 2021.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "1099-1096 - 2022.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\1099-1096 - 2022.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "Caldas-Lopes Statement.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\Caldas-Lopes Statement.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM 1120-S U.S. INCOME TAX RETURN FOR  AN S-CORPORATION 2022.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\FORM 1120-S U.S. INCOME TAX RETURN FOR  AN S-CORPORATION 2022.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEA ENTERPRISES INC Electronic Filing Status.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\KDEA ENTERPRISES INC Electronic Filing Status.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEA Enterprises Inc.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\KDEA Enterprises Inc.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "Made In Brazil W2's.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\Made In Brazil W2's.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "MIDFLORIDA CU CURRENT BALANCE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\MIDFLORIDA CU CURRENT BALANCE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "P&L 2022.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\P&L 2022.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "SIGNED 8879 CORP 2022.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\SIGNED 8879 CORP 2022.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "W2 - W3 - KDEA ENTERPRISE GRANITE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\W2 - W3 - KDEA ENTERPRISE GRANITE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "W2 - W3 - KDEA ENTERPRISE MIB.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\W2 - W3 - KDEA ENTERPRISE MIB.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "Year-End 2022' Made In Brazil _2025_06_03_10-37-31-903_AM.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\Year-End 2022' Made In Brazil _2025_06_03_10-37-31-903_AM.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "Year-End KDEA 2022_2025_06_03_10-53-15-940_AM.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\Year-End KDEA 2022_2025_06_03_10-53-15-940_AM.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "Year-End Report MIB 2022_2025_06_03_10-39-43-927_AM.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2022 TAX RETURN AND FORMS\\Year-End Report MIB 2022_2025_06_03_10-39-43-927_AM.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "1099-1096 FORM 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2023 TAX RETURN AND FORMS\\1099-1096 FORM 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM W-2 AND W-3.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2023 TAX RETURN AND FORMS\\FORM W-2 AND W-3.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEA ENTERPRISES INC 2023 Federal Form 7004.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2023 TAX RETURN AND FORMS\\KDEA ENTERPRISES INC 2023 Federal Form 7004.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEA ENTERPRISES INC 2023 Florida Form F-7004.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2023 TAX RETURN AND FORMS\\KDEA ENTERPRISES INC 2023 Florida Form F-7004.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEAENTERPR_US_2023_ArchiveTaxReturn (1).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2023 TAX RETURN AND FORMS\\KDEAENTERPR_US_2023_ArchiveTaxReturn (1).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEAENTERPR_US_2023_ArchiveTaxReturn.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2023 TAX RETURN AND FORMS\\KDEAENTERPR_US_2023_ArchiveTaxReturn.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "SIGNED FORM 8879 AND FORM 1120-S.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2023 TAX RETURN AND FORMS\\SIGNED FORM 8879 AND FORM 1120-S.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "1099 NEC - ADP - WE DON'T USE IT.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\1099 NEC - ADP - WE DON'T USE IT.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "1099 - MARIA LUCIANA PEREIRA DE ALMEIDA-.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\1099 PDF\\1099 - MARIA LUCIANA PEREIRA DE ALMEIDA-.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "1099-NEC FORM 2024_SHAUS CABINETS LLC.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\1099-NEC FORM 2024_SHAUS CABINETS LLC.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "ADP AUTOMATIC DATA PROCESSING.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\ADP AUTOMATIC DATA PROCESSING.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "EXTENSION SUBMITED.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\EXTENSION SUBMITED.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEAENTERPR_MARIA M CALDAS-LOPES_2024_ArchiveK1Package.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\KDEAENTERPR_MARIA M CALDAS-LOPES_2024_ArchiveK1Package.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEAENTERPR_ROBSON PINHEIRO LOPES_2024_ArchiveK1Package.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\KDEAENTERPR_ROBSON PINHEIRO LOPES_2024_ArchiveK1Package.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEAENTERPR_US_2024_ArchiveTaxReturn.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\KDEAENTERPR_US_2024_ArchiveTaxReturn.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEAENTERPR_US_2024_TaxReturn-ActionRequired.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\KDEAENTERPR_US_2024_TaxReturn-ActionRequired.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2024 Fee History Report (1).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\LOANS AGREEMENT\\2024 Fee History Report (1).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2025 Fee History Report.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\LOANS AGREEMENT\\2025 Fee History Report.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "LoanAgreement (5) (1).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\LOANS AGREEMENT\\LoanAgreement (5) (1).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "LoanAgreement (6) (1).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\LOANS AGREEMENT\\LoanAgreement (6) (1).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "LoanAgreement (7) (1).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\LOANS AGREEMENT\\LoanAgreement (7) (1).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "LoanAgreement (8) (1).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\LOANS AGREEMENT\\LoanAgreement (8) (1).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "PayrollSummary (3).pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\PayrollSummary (3).pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "SIGNED 1096-1099.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\SIGNED 1096-1099\\SIGNED 1096-1099.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "Statement_2024 - SBA LOAN.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\Statement_2024 - SBA LOAN.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "W-2 PAID PREPARER TAX IDENTIFICATION NUMBER (PTIN) APPLICATION AND RENEWAL.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\W-2 PAID PREPARER TAX IDENTIFICATION NUMBER (PTIN) APPLICATION AND RENEWAL.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "W-2 PAID PREPARER TAX IDENTIFICATION NUMBER (PTIN) APPLICATION AND RENEWAL02.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\W-2 PAID PREPARER TAX IDENTIFICATION NUMBER (PTIN) APPLICATION AND RENEWAL02.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "W2 - W3.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\2024 TAX RETURN AND FORMS\\W2 - W3.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "ACCEPTED S CORP.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\ACCEPTED S CORP.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CARTA DO IRS.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\CARTA DO IRS.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "EFTPS.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\EFTPS.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "ELECTION BY A SMALL BUSINESS CORPORATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\ELECTION BY A SMALL BUSINESS CORPORATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FEDERAL EMPLOYER IDENTIFICATION NUMBER.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\FEDERAL EMPLOYER IDENTIFICATION NUMBER.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "12-31-2022 FOR 941.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\FEDERAL TAXES DEPOSITS\\12-31-2022 FOR 941.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "3RD QUARTER 2022 BALANCE DUE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\FEDERAL TAXES DEPOSITS\\3RD QUARTER 2022 BALANCE DUE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM 2553 ELECTION BY SMALL BUSINESS CORPORATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\FORM 2553 ELECTION BY SMALL BUSINESS CORPORATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM 4506-C BUSINESS.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\FORM 4506-C BUSINESS.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FORM 4506-C PERSONAL.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\FORM 4506-C PERSONAL.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "TAXPEYE IDENTIFICATION NUMBER FORM 941.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\TAXPEYE IDENTIFICATION NUMBER FORM 941.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "TAXPEYE IDENTIFICATION NUMBER.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\TAXPEYE IDENTIFICATION NUMBER.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "W-9 FORMS REQUEST FOR TAXPAYER IDENTIFICATION NUMBER AND CERTIFICATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IRS\\W-9 FORMS REQUEST FOR TAXPAYER IDENTIFICATION NUMBER AND CERTIFICATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "IVES REQUEST.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\IVES REQUEST.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "KDEA ENTERPRISES, INC FORM.docx",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\KDEA ENTERPRISES, INC FORM.docx",
+          "type": ".docx"
+        },
+        {
+          "name": "2021 NISSAN - PLATE GGZQ81.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\LCTC\\FLORIDA VEHICLE REGISTRATION\\2021 NISSAN - PLATE GGZQ81.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2024 CHEVY - PLATE AV92GY.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\LCTC\\FLORIDA VEHICLE REGISTRATION\\2024 CHEVY - PLATE AV92GY.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2014-05-29 Silestone-Eco-Dekton Addendum Form.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PAPER WORK NEWACOUNT\\Fw__Paperwork_for_New_Account\\2014-05-29 Silestone-Eco-Dekton Addendum Form.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2017-06 SenSa Fabricator Addendum.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PAPER WORK NEWACOUNT\\Fw__Paperwork_for_New_Account\\2017-06 SenSa Fabricator Addendum.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2020 Form Cosentino Product Fabrication Agreement.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PAPER WORK NEWACOUNT\\Fw__Paperwork_for_New_Account\\2020 Form Cosentino Product Fabrication Agreement.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2020 Standard Form Supply Agreement.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PAPER WORK NEWACOUNT\\Fw__Paperwork_for_New_Account\\2020 Standard Form Supply Agreement.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "COD App.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PAPER WORK NEWACOUNT\\Fw__Paperwork_for_New_Account\\COD App.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "Credit Application-Customer.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PAPER WORK NEWACOUNT\\Fw__Paperwork_for_New_Account\\Credit Application-Customer.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "W9 form.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PAPER WORK NEWACOUNT\\Fw__Paperwork_for_New_Account\\W9 form.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "PAYMENT TOLL.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PAYMENT TOLL.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "APPLICATION II.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PROGRESSIVE COMMERCIAL\\APPLICATION II.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "APPLICATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PROGRESSIVE COMMERCIAL\\APPLICATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "AUTO COVERAGE SCHEDULE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PROGRESSIVE COMMERCIAL\\AUTO COVERAGE SCHEDULE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "NB APPLICATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PROGRESSIVE COMMERCIAL\\COMMERCIAL AUTO INSURANCE\\PROGRESSIVE COMMERCIAL AUTO INSURANCE\\NB APPLICATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "COMMERCIAL INFINITY AUTO NB APPLICATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PROGRESSIVE COMMERCIAL\\COMMERCIAL INFINITY AUTO NB APPLICATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FAX REQUEST.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\PROGRESSIVE COMMERCIAL\\FAX REQUEST.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "REGISTRATION FOR SARASOTA COUNTY BUSINESS TAX.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SARASOTA COUNTY TAX COLLECTOR\\REGISTRATION FOR SARASOTA COUNTY BUSINESS TAX.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CABINETS AND GRANITE SARASOTA COUNTY BUSINESS TAX RECEIPT.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SARASOTA COUNTY TAX COLLECTOR\\SERVICES - SARASOTA COUNTY BUSINESS TAX\\CABINETS AND GRANITE SARASOTA COUNTY BUSINESS TAX RECEIPT.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "SERVICES SARASOTA COUNTY BUSINESS TAX RECEIPT.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SARASOTA COUNTY TAX COLLECTOR\\SERVICES - SARASOTA COUNTY BUSINESS TAX\\SERVICES SARASOTA COUNTY BUSINESS TAX RECEIPT.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "SEGURO KDEA ENTERPRISES CAR.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SEGURO KDEA ENTERPRISES CAR.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "SEGURO KDEA ENTERPRISES INC.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SEGURO KDEA ENTERPRISES INC.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "ADD SECRETARY.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SUNBIZ\\AMENDMENT\\ADD SECRETARY.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2018.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SUNBIZ\\ANNUAL REPORT\\2018.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2019.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SUNBIZ\\ANNUAL REPORT\\2019.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2022.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SUNBIZ\\ANNUAL REPORT\\2022.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2024 CERTIFICATE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SUNBIZ\\ANNUAL REPORT\\2024 CERTIFICATE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CERTIFICATE 2023.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SUNBIZ\\ANNUAL REPORT\\CERTIFICATE 2023.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CERTIFICATE.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SUNBIZ\\ANNUAL REPORT\\CERTIFICATE.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "ARTICLES OF AMENDMENT TO ARTICLES OF INCORPORATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SUNBIZ\\ARTICLES AND AMENDMENT\\ARTICLES OF AMENDMENT TO ARTICLES OF INCORPORATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "ARTICLES OF CORPORATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SUNBIZ\\ARTICLES AND AMENDMENT\\ARTICLES OF CORPORATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "2024 MADE IN BRAZIL INSURANCE AND SERVICES AGENCY.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\SUNBIZ\\FICTITIOUS NAME REGISTRATION\\2024 MADE IN BRAZIL INSURANCE AND SERVICES AGENCY.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "UMI.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\UMI.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "VOID CHECK.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\VOID CHECK.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "W-2 EMPLOYEE REFERNCE COPY 2021.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\W-2 EMPLOYEE REFERNCE COPY 2021.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "W-9 REQUEST FOR TAXPAYER IDENTICATION NUMBER AND CERTIFICATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\W-9 REQUEST FOR TAXPAYER IDENTICATION NUMBER AND CERTIFICATION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "WE CHANGE YOUR MAILING ADDRESS.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\WE CHANGE YOUR MAILING ADDRESS.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CERTIFICATE OF EXEMPTION 2021.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\WOKERS COMPENSATION DEPARTMENT\\CERTIFICATE OF EXEMPTION 2021.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CERTIFICATE OF EXEMPTION WALLET 2021.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\WOKERS COMPENSATION DEPARTMENT\\CERTIFICATE OF EXEMPTION WALLET 2021.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CERTIFICATE OF EXEMPTION WALLET.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\WOKERS COMPENSATION DEPARTMENT\\CERTIFICATE OF EXEMPTION WALLET.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "CERTIFICATE OF EXEMPTION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\WOKERS COMPENSATION DEPARTMENT\\CERTIFICATE OF EXEMPTION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "FLORIDA DEPARTMENT OF REVENUE  NOTICE OF FINAL ASSESSMENT.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\WOKERS COMPENSATION DEPARTMENT\\FLORIDA DEPARTMENT OF REVENUE  NOTICE OF FINAL ASSESSMENT.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "NOTICE TO ELECTION TO BE EXEMPTION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\WOKERS COMPENSATION DEPARTMENT\\NOTICE TO ELECTION TO BE EXEMPTION.pdf",
+          "type": ".pdf"
+        },
+        {
+          "name": "WORKERS COMPENSATION EXEMPTION APPLICATION.pdf",
+          "path": "C:\\Users\\jizar\\Downloads\\6. KDEA ENTERPRISES, INC\\WOKERS COMPENSATION DEPARTMENT\\WORKERS COMPENSATION EXEMPTION APPLICATION.pdf",
+          "type": ".pdf"
+        }
+      ],
+      "createdAt": "2025-10-27T19:19:25.975Z",
+      "updatedAt": "2025-10-27T19:20:02.086Z"
+    }
+  ]
+}

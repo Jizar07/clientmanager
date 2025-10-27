@@ -1,22 +1,31 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import './LandingPage.css';
 import featuresData from '../data/features.json';
 import pricingData from '../data/pricing.json';
 import PayPalButton from './PayPalButton';
 
 function LandingPage() {
+  const navigate = useNavigate();
   const { features } = featuresData;
   const { pricingPlans } = pricingData;
+
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <div className="landing-page">
       {/* Hero Section */}
-      <header className="hero">
+      <header className="hero" id="home">
         <nav className="navbar">
-          <div className="logo">ClientManager</div>
+          <div className="logo" onClick={() => scrollToSection('home')}>ClientManager</div>
           <div className="nav-buttons">
-            <button className="btn-secondary">Login</button>
-            <button className="btn-primary">Sign Up</button>
+            <button className="btn-secondary" onClick={() => navigate('/login')}>Login</button>
+            <button className="btn-primary" onClick={() => navigate('/signup')}>Sign Up</button>
           </div>
         </nav>
 
@@ -30,8 +39,8 @@ function LandingPage() {
             bank-level security, and full customization for your business.
           </p>
           <div className="hero-cta">
-            <button className="btn-large btn-primary">Start Free Trial</button>
-            <button className="btn-large btn-outline">Watch Demo</button>
+            <button className="btn-large btn-primary" onClick={() => navigate('/signup')}>Start Free Trial</button>
+            <button className="btn-large btn-outline" onClick={() => alert('Demo video coming soon!')}>Watch Demo</button>
           </div>
           <p className="hero-note">No credit card required • 7-day free trial</p>
         </div>
@@ -74,6 +83,7 @@ function LandingPage() {
                 className={`pricing-card ${plan.highlighted ? 'highlighted' : ''}`}
               >
                 {plan.highlighted && <div className="badge">Most Popular</div>}
+                <div className="trial-banner">🎁 7-Day Free Trial Included</div>
                 <h3 className="plan-name">{plan.name}</h3>
                 <div className="plan-price">
                   <span className="currency">$</span>
@@ -90,6 +100,10 @@ function LandingPage() {
                     </li>
                   ))}
                 </ul>
+
+                <div className="trial-note">
+                  Cancel anytime during trial to avoid charges
+                </div>
 
                 {plan.paypalButtonId ? (
                   <PayPalButton
@@ -108,13 +122,13 @@ function LandingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="cta-section">
+      <section className="cta-section" id="cta">
         <div className="container">
           <h2 className="cta-title">Ready to Transform Your Client Management?</h2>
           <p className="cta-subtitle">
             Join thousands of businesses already using ClientManager
           </p>
-          <button className="btn-large btn-primary">Start Your Free Trial</button>
+          <button className="btn-large btn-primary" onClick={() => scrollToSection('pricing')}>Start Your Free Trial</button>
         </div>
       </section>
 
@@ -128,20 +142,20 @@ function LandingPage() {
             </div>
             <div className="footer-section">
               <h4>Product</h4>
-              <a href="#features">Features</a>
-              <a href="#pricing">Pricing</a>
-              <a href="#demo">Demo</a>
+              <a href="#features" onClick={(e) => { e.preventDefault(); scrollToSection('features'); }}>Features</a>
+              <a href="#pricing" onClick={(e) => { e.preventDefault(); scrollToSection('pricing'); }}>Pricing</a>
+              <a href="#demo" onClick={(e) => { e.preventDefault(); alert('Demo coming soon!'); }}>Demo</a>
             </div>
             <div className="footer-section">
               <h4>Support</h4>
-              <a href="#help">Help Center</a>
-              <a href="#contact">Contact</a>
-              <a href="#docs">Documentation</a>
+              <a href="#help" onClick={(e) => { e.preventDefault(); alert('Help Center coming soon!'); }}>Help Center</a>
+              <a href="#contact" onClick={(e) => { e.preventDefault(); alert('Contact form coming soon!'); }}>Contact</a>
+              <a href="#docs" onClick={(e) => { e.preventDefault(); alert('Documentation coming soon!'); }}>Documentation</a>
             </div>
             <div className="footer-section">
               <h4>Legal</h4>
-              <a href="#privacy">Privacy Policy</a>
-              <a href="#terms">Terms of Service</a>
+              <a href="#privacy" onClick={(e) => { e.preventDefault(); alert('Privacy Policy coming soon!'); }}>Privacy Policy</a>
+              <a href="#terms" onClick={(e) => { e.preventDefault(); alert('Terms of Service coming soon!'); }}>Terms of Service</a>
             </div>
           </div>
           <div className="footer-bottom">

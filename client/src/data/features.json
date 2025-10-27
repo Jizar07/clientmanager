@@ -1,0 +1,40 @@
+{
+  "features": [
+    {
+      "id": 1,
+      "title": "Smart Client Creation",
+      "description": "Upload folders with client data and let our AI automatically scan, organize, and create client profiles with intelligent file categorization.",
+      "icon": "upload"
+    },
+    {
+      "id": 2,
+      "title": "Secured Login with 2FA",
+      "description": "Bank-level security with two-factor authentication, encrypted passwords, and secure session management to protect your data.",
+      "icon": "lock"
+    },
+    {
+      "id": 3,
+      "title": "Full Customization",
+      "description": "Make it yours with custom color schemes, logo uploads, and personalized branding. Tailor the interface to match your company identity.",
+      "icon": "palette"
+    },
+    {
+      "id": 4,
+      "title": "Independent Databases",
+      "description": "Your data stays completely isolated with a dedicated database for each user, ensuring maximum privacy and security.",
+      "icon": "database"
+    },
+    {
+      "id": 5,
+      "title": "Admin Panel",
+      "description": "Comprehensive admin dashboard to manage employees, control access permissions, and assign specific client lists to team members.",
+      "icon": "admin"
+    },
+    {
+      "id": 6,
+      "title": "Role-Based Access Control",
+      "description": "Define exactly who can see what with granular permission settings and employee role management.",
+      "icon": "users"
+    }
+  ]
+}

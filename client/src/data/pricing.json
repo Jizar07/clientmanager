@@ -1,0 +1,74 @@
+{
+  "pricingPlans": [
+    {
+      "id": "trial",
+      "name": "Free Trial",
+      "price": 0,
+      "duration": "7 days",
+      "description": "Try all features free for 7 days",
+      "features": [
+        "Full access to all features",
+        "No credit card required",
+        "Cancel anytime",
+        "Email support"
+      ],
+      "highlighted": false,
+      "cta": "Start Free Trial",
+      "paypalButtonId": null
+    },
+    {
+      "id": "basic",
+      "name": "Basic",
+      "price": 4.99,
+      "duration": "month",
+      "description": "Perfect for individual professionals",
+      "features": [
+        "Core client management",
+        "Single user access",
+        "Basic customization",
+        "5GB storage",
+        "Email support"
+      ],
+      "highlighted": false,
+      "cta": "Get Started",
+      "paypalButtonId": "9567Z9M2AGS8E"
+    },
+    {
+      "id": "small-business",
+      "name": "Small Business",
+      "price": 19.99,
+      "duration": "month",
+      "description": "Ideal for growing teams",
+      "features": [
+        "Up to 5 employee accounts",
+        "Advanced customization",
+        "Smart file organization",
+        "50GB storage",
+        "Priority support",
+        "Admin dashboard"
+      ],
+      "highlighted": true,
+      "cta": "Get Started",
+      "paypalButtonId": null
+    },
+    {
+      "id": "professional",
+      "name": "Professional",
+      "price": 49.99,
+      "duration": "month",
+      "description": "For established businesses",
+      "features": [
+        "Unlimited employees",
+        "Full admin panel",
+        "Advanced access control",
+        "Unlimited storage",
+        "Premium 24/7 support",
+        "Custom integrations",
+        "Dedicated account manager"
+      ],
+      "highlighted": false,
+      "cta": "Get Started",
+      "paypalButtonId": "FM4XP8Y2X4KD2"
+    }
+  ]
+}
